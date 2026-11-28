@@ -1,26 +1,29 @@
 #include "init.h"
 #include "../drivers/vga.h"
 #include "../drivers/ps2kbd.h"
+#include "../drivers/ps2mauz.h"
 
 extern driver_t PS2_KEYBD_DRIVER;
+extern driver_t PS2_MAUZ_DRIVER;
 
 
 void print_kernel_logo(int x, int y) {
     update_cursor(x, y);
 
     printchar('\n', 0);
-    print("             *                             \n", 0);
-    print("            *%*                            \n", 0);
-    print("          *%#$#%*                          \n", 0);
-    print("        *%#$&&&$#%*                        \n", 0);
-    print("      *$$&&&@@@&&&$$*                      \n", 0);
-    print("   *%$$$&&@@@@@@@&&$$$%*                   \n", 0);
-    print("      *$$&&&@@@&&&$$*                      \n", 0);
-    print("        *%$#&&&#$%*                        \n", 0);
-    print("       %$&$%   %$&$%                       \n", 0);
-    print("       ^%%^     ^%%^                    ", 0); print("x86\n", 0);
+    print("                     *                     \n", 0);
+    print("                    *%*                    \n", 0);
+    print("                  *%#$#%*                  \n", 0);
+    print("                *%#$&&&$#%*                \n", 0);
+    print("              *$$&&&@@@&&&$$*              \n", 0);
+    print("           *%$$$&&@@@@@@@&&$$$%*           \n", 0);
+    print("              *$$&&&@@@&&&$$*              \n", 0);
+    print("                *%$#&&&#$%*                \n", 0);
+    print("               %$&$%   %$&$%               \n", 0);
+    print("               ^%%^     ^%%^            ", 0); print("x86\n", 0);
     print("===========================================\n", 0);
-    print("    Asterisk Kernel    |    version 0.3    \n", 0);
+    print("              Asterisk Kernel              \n", 0);
+    print("              version 0-3.0.1              \n", 0);
     print("===========================================\n", 0);
 }
 
@@ -40,9 +43,9 @@ void print_crash(int x, int y, string crash_msg) {
     print("       %$&$%   %$&$%                       \n", 0xF0);
     print("       ^%%^     ^%%^                    ", 0xF0); print("x86\n", 0xF0);
     print("===========================================\n", 0xF0);
-    print("  Asterisk Kernel  | version 0.3 |  CRASH  \n", 0xF0);
+    print("    Asterisk Kernel    |       CRASH       \n", 0xF0);
     print("===========================================\n", 0xF0);
-    print("CRASH INFO: ", 0xF0);
+    print("                CRASH INFO:                \n", 0xF0);
     print(crash_msg, 0xF0);
 }
 
@@ -81,21 +84,30 @@ void init(bool quiet_mode) {
 
     quiet_mode = quiet_mode;
     configure_cursor(!quiet_mode);
-    driver_t *int_drivers[] = {&PS2_KEYBD_DRIVER, NULL};
+
+    drivers_t int_drivers = {
+        {0, &PS2_KEYBD_DRIVER},
+        {1, &PS2_MAUZ_DRIVER},
+    };
 
     print_status("Loading drivers..", 1);
-    for (int i = 0; int_drivers[i]; i++) {
-        print_status("Starting driver ", 1);
-        print(int_drivers[i]->name, 0);
+    for (size_t i = 0; i < 2; i++) {
+        int res = int_drivers[i].driver->init();
+        print_status("Starting driver ", res > 0 ? 3 : 0);
+        print(int_drivers[i].driver->name, 0);
+        print(" - ", 0);
+        print(int_drivers[i].driver->version, 0);
         print("..", 0);
-        int result = int_drivers[i]->init();
-        if (result > 0) {
-            print_status("Failed", 3);
-        } else print_status("Success", 0);
     }
-    
+
+
+    coordinate prev = {0, 0};
+    coordinate mouse = get_mouse_pos();
     while (1) {
-        printchar(kbd_getchar(), 0);
+        mouse = get_mouse_pos();
+        if (mouse.x != prev.x) {
+            update_cursor(mouse.x, mouse.y);
+        }
     }
 
 

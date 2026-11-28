@@ -52,7 +52,7 @@ static char get_char_from_dict(uint32_t hex, dict_hex dict) {
 }
 
 static inline void kbd_cooldown() {
-    while (inb(REG_KBD_STAT) & 0x02);
+    while (inb(REG_PS2_STAT) & 0x02);
 }
 
 
@@ -62,10 +62,10 @@ bool OTHER_SHIFT_PRESSED = false;
 char kbd_getchar() {
     if (!initialized) return '\0';
     while (1) {
-        uint8_t status = inb(REG_KBD_STAT);
+        uint8_t status = inb(REG_PS2_STAT);
 
         if ((status & 0x01) && !(status & 0x20)) {
-            uint8_t scancode = inb(REG_KBD_DATA);
+            uint8_t scancode = inb(REG_PS2_DATA);
 
             if ((scancode == 0x0000002A || scancode == 0x00000036)) {
                 if (!SHIFT_PRESSED) {
@@ -75,9 +75,9 @@ char kbd_getchar() {
                 }
             } else if (scancode == 0x0000003A) {
                 kbd_cooldown();
-                outb(REG_KBD_DATA, 0xED);
+                outb(REG_PS2_DATA, 0xED);
                 kbd_cooldown();
-                outb(REG_KBD_DATA, CAPS_LOCK ? 0x00 : 0x04);
+                outb(REG_PS2_DATA, CAPS_LOCK ? 0x00 : 0x04);
                 CAPS_LOCK = !CAPS_LOCK;
             }
 
@@ -108,19 +108,19 @@ char kbd_getchar() {
 int ps2_keyboard_init() {
     if (initialized) return 0;
 
-    outb(REG_KBD_DATA, 0xF5);
-    outb(REG_KBD_DATA, 0xEE);
-    uint16_t keyboard = inb(REG_KBD_DATA);
+    outb(REG_PS2_DATA, 0xF5);
+    outb(REG_PS2_DATA, 0xEE);
+    uint16_t keyboard = inb(REG_PS2_DATA);
     if (keyboard == 0xFF || keyboard == 0x00) {
         return 1;
     }
     
     SHIFT_PRESSED = 0;
-    while (inb(REG_KBD_STAT) & 0x01) {
-        inb(REG_KBD_DATA);
+    while (inb(REG_PS2_STAT) & 0x01) {
+        inb(REG_PS2_DATA);
     }
 
-    outb(REG_KBD_DATA, 0xF4);
+    outb(REG_PS2_DATA, 0xF4);
 
     initialized = true;
     return 0;

@@ -49,6 +49,9 @@ _start:
     or al, 2
     out 0x92, al
 
+    mov eax, 0xE820
+    int 0x15
+
     ; Load Global Descriptor Table
     cli
     lgdt[gdt_descriptor]

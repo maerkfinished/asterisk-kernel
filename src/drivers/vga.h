@@ -24,6 +24,7 @@ extern uint16_t cursor_y;
 extern bool quiet_mode;
 
 void configure_cursor(bool enabled);
+void printint(int num, uint16_t color);
 void update_cursor(uint16_t x, uint16_t y);
 void clear(uint16_t color);
 void scroll(int32_t scroll_len, uint16_t color);

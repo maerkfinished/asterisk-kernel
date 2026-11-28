@@ -6,8 +6,9 @@
 #include "../drivers/driver.h"
 
 typedef struct {
-    driver_t driver;
-} drivers_t;
+    const int key;
+    const driver_t *driver;
+} drivers_t[];
 
 
 void print_kernel_logo(int x, int y);
