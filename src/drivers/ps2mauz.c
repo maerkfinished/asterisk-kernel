@@ -1,0 +1,57 @@
+#include "../kernel/libraries/hwreg.h"
+#include "vga.h"
+#include "ps2mauz.h"
+#include "ps2.h"
+#include "driver.h"
+
+driver_t PS2_MAUZ_DRIVER = {
+    .name = "PS/2 Mouse Driver",
+    .version = "0.1",
+    .init = ps2_mauz_init
+};
+
+
+static int mouse_x = 0;
+static int mouse_y = 0;
+coordinate get_mouse_pos() {
+
+    if (!(inb(REG_PS2_STAT) & 0x01)) {
+        return (coordinate){mouse_x, mouse_y};
+    }
+
+    uint8_t dat = inb(REG_PS2_DATA);
+    if (!(dat & 0x08)) {
+        return (coordinate){mouse_x, mouse_y};
+    }
+    while (!(inb(REG_PS2_STAT) & 0x01));
+    uint8_t x = inb(REG_PS2_DATA);
+    while (!(inb(REG_PS2_STAT) & 0x01));
+    uint8_t y = inb(REG_PS2_DATA);
+
+    if ((dat & 0x40) || (dat & 0x80)) {
+        return (coordinate){mouse_x, mouse_y};
+    }
+
+    int rel_x = x - ((dat << 4) & 0x100);
+    int rel_y = y - ((dat << 3) & 0x100);
+    mouse_x += rel_x;
+    mouse_y -= rel_y;
+
+
+    return (coordinate) {mouse_x, mouse_y};
+}
+
+int ps2_mauz_init() {
+
+    outb(REG_PS2_STAT, 0xD4);
+    while (inb(REG_PS2_DATA) != 0xFA);
+    outb(REG_PS2_DATA, 0xF4);
+    while (inb(REG_PS2_DATA) != 0xFA);
+    outb(REG_PS2_STAT, 0xEA);
+    while (inb(REG_PS2_DATA) != 0xFA);
+    outb(REG_PS2_DATA, 0xF2);
+    while (inb(REG_PS2_DATA) != 0xFA);
+
+    return 0;
+
+}

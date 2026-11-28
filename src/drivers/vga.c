@@ -102,8 +102,7 @@ void printint(int num, uint16_t color) {
 
     int i = 0;
     while (num > 0) {
-        int n = num % 10;
-        buf[i] = '0' + n;
+        buf[i] = '0' + (num % 10);
         i++;
         num /= 10;
     }
