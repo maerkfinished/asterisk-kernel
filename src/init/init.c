@@ -103,11 +103,17 @@ void init(bool quiet_mode) {
 
     coordinate prev = {0, 0};
     coordinate mouse = get_mouse_pos();
-    while (1) {
+    mouse_x_max = VGA_WIDTH;
+    mouse_y_max = VGA_HEIGHT;
+    while (!mouse_pressed(0)) {
         mouse = get_mouse_pos();
-        if (mouse.x != prev.x) {
+        if ((mouse.x != prev.x) && (mouse.y != prev.y)) {
             update_cursor(mouse.x, mouse.y);
         }
+    }
+    printchar('A', 0);
+    while (1) {
+        printchar(kbd_getchar(), 0);
     }
 
 

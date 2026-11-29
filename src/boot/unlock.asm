@@ -64,7 +64,7 @@ _start:
     mov ax, 0x0000
     mov es, ax          ; Destination Segment ES=0x0000
     mov bx, 0x7e00      ; Destination Offset BX=0x7E0
-    mov di, 32
+    mov di, 64
 
 .disk_read_loop:
     push di

@@ -147,8 +147,8 @@ static void backspace_cursor() {
 
 
 void update_cursor(uint16_t x, uint16_t y) {
-    if (x >= VGA_WIDTH) x = VGA_WIDTH - 1;
-    if (y >= VGA_HEIGHT) y = VGA_HEIGHT - 1;
+    if (x >= VGA_WIDTH) x = 0;
+    if (y >= VGA_HEIGHT) y = 0;
 
     cursor_x = x;
     cursor_y = y;

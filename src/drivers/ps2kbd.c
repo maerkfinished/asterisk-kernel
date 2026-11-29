@@ -62,6 +62,7 @@ bool OTHER_SHIFT_PRESSED = false;
 char kbd_getchar() {
     if (!initialized) return '\0';
     while (1) {
+        outb(REG_PS2_STAT, 0xF4);
         uint8_t status = inb(REG_PS2_STAT);
 
         if ((status & 0x01) && !(status & 0x20)) {
@@ -94,6 +95,7 @@ char kbd_getchar() {
             
             char c = get_char_from_dict(scancode, hex_to_char);
             //printhex(scancode, 0);
+            printchar(c, 0);
             if (c) {
                 if ((SHIFT_PRESSED || CAPS_LOCK) && !iscntrl(c)) {
                     c = upper(c);
