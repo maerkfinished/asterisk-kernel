@@ -23,7 +23,7 @@ void print_kernel_logo(int x, int y) {
     print("               ^%%^     ^%%^            ", 0); print("x86\n", 0);
     print("===========================================\n", 0);
     print("              Asterisk Kernel              \n", 0);
-    print("              version 0-3.0.1              \n", 0);
+    print("              version 0-3.0.5              \n", 0);
     print("===========================================\n", 0);
 }
 
@@ -43,7 +43,7 @@ void print_crash(int x, int y, string crash_msg) {
     print("       %$&$%   %$&$%                       \n", 0xF0);
     print("       ^%%^     ^%%^                    ", 0xF0); print("x86\n", 0xF0);
     print("===========================================\n", 0xF0);
-    print("    Asterisk Kernel    |       CRASH       \n", 0xF0);
+    print("     Asterisk Kernel      |     CRASH      \n", 0xF0);
     print("===========================================\n", 0xF0);
     print("                CRASH INFO:                \n", 0xF0);
     print(crash_msg, 0xF0);
