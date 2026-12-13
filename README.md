@@ -37,8 +37,8 @@ Then, it will tell you to also run some commands to add Homebrew to your system'
 Here are the commands for the PATH (and some other commands that Homebrew needs us to run):  
 
 ```
-echo >> /home/marco/.bashrc
-echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"' >> /home/marco/.bashrc
+echo >> /home/$USER/.bashrc
+echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"' >> /home/$USER/.bashrc
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 sudo apt-get install build-essential
 ```
@@ -60,7 +60,7 @@ This will install these tools that are necesary for building the **Asterisk kern
 
 ## Cloning [this](https://github.com/maerkfinished/asterisk-kernel/) Github repo & building the kernel:
 
-Here are the commands you will run in your terminal:
+Here are the commands you will run in your terminal (please make sure to cd into a directory you want the project to be first):
 
 ```
 git clone https://github.com/maerkfinished/asterisk-kernel/
