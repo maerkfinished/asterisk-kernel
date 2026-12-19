@@ -13,7 +13,7 @@ typedef struct {
 
 void print_kernel_logo(int x, int y);
 void print_status(string str, int useOkSign);
-void print_crash(int x, int y, string crash_msg);
+void crash(string crash_msg);
 
 void init(bool quiet_mode);
 

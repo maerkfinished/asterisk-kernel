@@ -2,7 +2,7 @@
 
 The Asterisk kernel, boots using legacy boot (for now no UEFI support). This is a side project of mine that I made for tinkering with hardware. You can use the drivers I made for the kernel if you want to make your own kernel if it also complies with it being open-source and other things mentioned in the [GPL-3.0 Liscense](https://github.com/maerkfinished/asterisk-kernel?tab=GPL-3.0-1-ov-file).  
   
-Tested on **real hardware** on November 21 2026, everything was working (Boots on a modern PC **with CSM** or on a PC **with BIOS**)
+Tested on **real hardware** on November 21 2026, everything was working (Boots on a modern PC **with CSM**)
 
 # Building from source
 
@@ -37,8 +37,8 @@ Then, it will tell you to also run some commands to add Homebrew to your system'
 Here are the commands for the PATH (and some other commands that Homebrew needs us to run):  
 
 ```
-echo >> /home/$USER/.bashrc
-echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"' >> /home/$USER/.bashrc
+echo >> /home/marco/.bashrc
+echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"' >> /home/marco/.bashrc
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 sudo apt-get install build-essential
 ```
@@ -60,7 +60,7 @@ This will install these tools that are necesary for building the **Asterisk kern
 
 ## Cloning [this](https://github.com/maerkfinished/asterisk-kernel/) Github repo & building the kernel:
 
-Here are the commands you will run in your terminal (please make sure to cd into a directory you want the project to be first):
+Here are the commands you will run in your terminal:
 
 ```
 git clone https://github.com/maerkfinished/asterisk-kernel/

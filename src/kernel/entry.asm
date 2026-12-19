@@ -15,6 +15,7 @@ _start:
     cld
     rep stosb
 
+    push dword 0x0500
     call kernel_main
 .hang:
     cli

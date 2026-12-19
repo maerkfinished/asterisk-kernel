@@ -2,7 +2,7 @@ ENTRY(_start)
 
 SECTIONS
 {
-    . = 0x8200;
+    . = 0x8400;
 
     .text : ALIGN(4)
     {

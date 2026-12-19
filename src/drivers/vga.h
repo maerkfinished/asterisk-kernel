@@ -5,34 +5,41 @@
 #include <stddef.h>
 #include "../kernel/libraries/string.h"
 
-#define VGA_TEXT_ADDR 0xB8000
-#define VGA_PX_ADDR   0xA0000
-#define VGA_WIDTH     80
-#define VGA_HEIGHT    25
-#define VGA_PX_WIDTH  640
-#define VGA_PX_HEIGHT 480
-#define PRINT_CLR     0x0F
+#define PRINT_CLR     0x00FFFFFF
+
 
 typedef struct {
-    volatile uint16_t *base;
+    volatile uint32_t *base;
     size_t size;
+    uint16_t width;
+    uint16_t height;
+    uint16_t pitch;
+    uint8_t  bpp;
 } buffer;
 
-
-extern uint16_t cursor_x;
-extern uint16_t cursor_y;
+extern uint32_t cursor_x;
+extern uint32_t cursor_y;
 extern bool quiet_mode;
 
-void configure_cursor(bool enabled);
-void printint(int num, uint16_t color);
-void update_cursor(uint16_t x, uint16_t y);
-void clear(uint16_t color);
-void scroll(int32_t scroll_len, uint16_t color);
-void print(string str, uint16_t color);
-void printchar(char c, uint16_t color);
-void printhex(uint32_t hex, uint16_t color);
 
-void vga_init();
+void configure_cursor(bool enabled);
+void printint(int num, uint32_t bg, uint32_t fg);
+void update_cursor(uint32_t x, uint32_t y);
+void clear(uint32_t color);
+void scroll(int32_t scroll_len, uint32_t bg, uint32_t fg);
+void print(string str, uint32_t bg, uint32_t fg);
+void printchar(char c, uint32_t bg, uint32_t fg);
+void printhex(uint32_t hex, uint32_t bg, uint32_t fg);
+void blank();
+
+
+void display_init(
+	volatile uint32_t* framebuffer_addr,
+	uint32_t width,
+	uint32_t height,
+	uint32_t pitch,
+	uint32_t bpp
+);
 
 
 #endif
